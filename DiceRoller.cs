@@ -1,23 +1,28 @@
 namespace Mission2;
 
+
 public class DiceRoller
 {
-    // this method does the dice rolling
-    public int[] SimulateRolls(int totalRolls)
+    // method simulates rolling two dice 
+    public int[] RollDice(int rolls)
     {
-        int[] results = new int[13];
-        // Set up the random number generator
-        Random rnd = new Random();
+        // create an array to store counts for dice totals 
+        int[] counts = new int[13];
+        
+        Random rand = new Random();
 
-        for (int i = 0; i < totalRolls; i++)
+        // loop for the number of rolls
+        for (int i = 0; i < rolls; i++)
         {
-            int die1 = rnd.Next(1, 7); 
-            int die2 = rnd.Next(1, 7);
-            int sum = die1 + die2;
-
-            results[sum]++;
+            int die1 = rand.Next(1, 7);
+            int die2 = rand.Next(1, 7);
+            // calculate total for both dice
+            int total = die1 + die2;
+            
+            // increment the count for this dice total
+            counts[total]++;
         }
-
-        return results;
+        // returns count results back to the main
+        return counts;
     }
 }
